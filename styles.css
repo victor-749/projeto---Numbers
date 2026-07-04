@@ -80,12 +80,19 @@ body {
 /* header */
 #header {
   display: flex;
-  margin-block: 3.75rem;
   justify-content: center;
-
+  
   & .logo {
+    margin-block: 3.75rem;
     display: flex;
     align-items: center;
     gap: .75rem;
+  }
+
+  @media (width >= 80em) {
+    .logo {
+      margin-block: 4.75rem;
+      margin-inline: 7.5rem auto;
+    }
   }
 }
