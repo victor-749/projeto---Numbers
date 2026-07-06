@@ -1,54 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Numbers</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Sora:wght@100..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-      <section id="header">
-        <div class="logo">
-          <img src="assets/icons/logo.svg" alt="">
-          <h1 class="display-small">Numbers</h1>
+	<head>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Numbers</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Sora:wght@100..800&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<section id="header">
+			<div class="logo">
+				<img src="assets/icons/logo.svg" alt="" />
+				<h2 class="display-small">Numbers</h2>
+			</div>
+		</section>
+		<main>
+				<div class="description">
+					<p class="overline">Online - Gratuito</p>
+					<h1 class="display-large">sorteador de números</h1>
+				</div>
+				<div class="faq">
+					<div class="card">
+						<img src="assets/icons/faq_bubble.svg" alt="" class="icon" />
+						<p class="paragraph-medium strong">
+							Como funciona o sorteador de números?
+						</p>
+						<p class="paragraph-small">
+							O sorteador utiliza um algoritmo de geração aleatória para criar
+							números dentro do intervalo especificado pelo usuário
+						</p>
+					</div>
+					<div class="card">
+						<img src="assets/icons/faq_bubble.svg" alt="" class="icon" />
+						<p class="paragraph-medium strong">
+							Posso escolher o intervalo dos números?
+						</p>
+						<p class="paragraph-small">
+							Sim, você pode definir os valores mínimo e máximo para o intervalo
+							dos números sorteados.
+						</p>
+					</div>
+				</div>
+			<section id="shuffle">
+        <div class="part-1">
+          <h2 class="label-medium">Quero sortear:</h2>
+          <p class="paragraph-medium">
+            Defina o intervalo e a quantidade de números, clique em "Sortear" e
+            veja os resultados na tela. É rápido e fácil!
+          </p>
         </div>
-      </section>
-  <main>
-    <section id="side">
-      <div class="description">
-        <p class="overline">
-          Online - Gratuito
-        </p>
-        <h1 class="display-large">
-          sorteador de números
-        </h1>
-      </div>
-      <div class="faq">
-        <div class="card">
-          <img src="assets/icons/faq_bubble.svg" alt="" class="icon">
-            <p class="paragraph-medium strong">
-              Como funciona o sorteador de números?
-            </p>
-            <p class="paragraph-small">
-              O sorteador utiliza um algoritmo de geração aleatória para criar números dentro do intervalo especificado pelo usuário
-            </p>
-        </div>
-        <div class="card">
-          <img src="assets/icons/faq_bubble.svg" alt="" class="icon">
-            <p class="paragraph-medium strong">
-              Posso escolher o intervalo dos números?
-            </p>
-            <p class="paragraph-small">
-              Sim, você pode definir os valores mínimo e máximo para o intervalo dos números sorteados.
-            </p>
-        </div>
-      </div>
-    </section>
+				<form action="" method="get">
+          <div id="part-2">
+					<fieldset>
+						<div class="shuffle-options">
+							<label for="shuffle-size" class="label-medium">números</label>
+							<input
+								type="number"
+								name="shuffle-size"
+								id="shuffle-size"
+								placeholder="1"
+								class="display-small shuffle-option"
+							/>
+						</div>
+						<div class="shuffle-options">
+							<label for="shuffle-min" class="label-medium">de</label>
+							<input
+								type="number"
+								name="shuffle-min"
+								id="shuffle-min"
+								placeholder="0"
+								class="display-small shuffle-option"
+							/>
+						</div>
+						<div class="shuffle-options">
+							<label for="shuffle-max" class="label-medium">até</label>
+							<input
+								type="number"
+								name="shuffle-max"
+								id="shuffle-max"
+								placeholder="100"
+								class="display-small shuffle-option"
+							/>
+						</div>
+					</fieldset>
 
-  </main>
-  <script src="scripts.js"></script>
-</body>
+					<div class="repeat-button">
+						<button id="shuffle-repeat-toggle"></button>
+						<label for="shuffle-repeat-toggle" class="label-small"
+							>Não repetir números</label
+						>
+					</div>
+        </div>
+        <div id="part-3">
+					<button type="submit" id="shuffle-start" class="label-medium">
+            sortear
+          <img src="assets/icons/arrow.svg" alt="">
+          </button>
+        </div>
+      </form>
+			</section>
+		</main>
+		<script src="scripts.js"></script>
+	</body>
 </html>
