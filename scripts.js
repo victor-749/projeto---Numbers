@@ -18,14 +18,34 @@ enableDuplicate.addEventListener("click", function () {
 	}
 });
 
-// captura os dados dos inputs
+// função que impede alterar valores com rolagem do mouse (scroll)
+const shuffleOption = document.querySelectorAll('input[type="number"]');
+shuffleOption.forEach((input) => {
+	input.addEventListener("wheel", function () {
+		this.blur();
+	});
+});
 
+// função que apaga o valor inicial do input ao digitar
+shuffleOption.forEach((input) => {
+	input.addEventListener("focus", function () {
+		// O setTimeout garante que a seleção ocorra logo após o navegador renderizar o foco
+		setTimeout(() => {
+			this.select();
+		}, 0);
+	});
+});
+
+const resultDisplay = document.getElementById("results-display");
 const shuffleButton = document.getElementById("shuffle-button");
 shuffleButton.addEventListener("click", function shuffle() {
+	// limpa o campo de resultado ao iniciar a função
+	resultDisplay.replaceChildren();
+
+	// captura os dados dos inputs
 	const amount = parseInt(document.getElementById("shuffle-size").value);
 	const min = parseInt(document.getElementById("shuffle-min").value);
 	const max = parseInt(document.getElementById("shuffle-max").value);
-	const resultDisplay = document.getElementById("results-display");
 
 	// validações de segurança
 
@@ -43,31 +63,31 @@ shuffleButton.addEventListener("click", function shuffle() {
 	}
 
 	const availableAmount = max - min + 1;
-	if ((duplicateNumbers = false && amount > availableAmount)) {
+	if (!duplicateNumbers && amount > availableAmount) {
 		resultDisplay.innerHTML =
 			"<span class='error-message'>A quantidade de números sorteados precisa ser maior que o intervalo mínimo/máximo para que os números não se repitam</span>";
 		return;
 	}
 
-
-
 	// lógica do sorteio
-	const shuffledNumbers = [];
-	
+	let shuffledNumbers = [];
 
 	while (shuffledNumbers.length < amount) {
 		const randomNumber = numberGenerator(min, max);
 
-		if ((duplicateNumbers = false)) {
+		if (duplicateNumbers) {
 			// se permite repetir, adiciona direto
 			shuffledNumbers.push(randomNumber);
 		} else {
 			// caso contrário, verifica se o número já está no array
 			if (!shuffledNumbers.includes(randomNumber)) {
 				shuffledNumbers.push(randomNumber);
+			} else {
+				continue;
 			}
 		}
 		shuffledNumbers.sort((a, b) => a - b);
+
 		const number = document.createElement("span");
 		number.classList.add("result");
 		number.innerText = randomNumber;
