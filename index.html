@@ -46,7 +46,7 @@
 					</p>
 				</div>
 			</div>
-			<section id="shuffle">
+			<section id="shuffle" class="visible">
 				<div class="part-1">
 					<h2 class="label-medium">Quero sortear:</h2>
 					<p class="paragraph-medium">
@@ -100,15 +100,26 @@
 						</div>
 					</div>
 					<div id="part-3">
-						<div id="results-display">
-						</div>
-						
 						<button id="shuffle-button" class="label-medium" type="button">
 							sortear
 							<img src="assets/icons/arrow.svg" alt="" />
 						</button>
 					</div>
 				</form>
+			</section>
+			<section id="shuffle-results">
+				<div id="shuffle-text-display">
+					<span class="label-large">resultado do sorteio</span>
+					<span class="overline">1° resultado</span>
+				</div>
+				<div id="results-display">
+				</div>
+				<div id="again">
+					<button type="button" class="label-medium" id="again-button">
+						sortear novamente
+						<img src="assets/icons/reload.svg" alt="">
+					</button>
+				</div>
 			</section>
 		</main>
 		<script src="scripts.js"></script>

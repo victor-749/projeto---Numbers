@@ -36,9 +36,16 @@ shuffleOption.forEach((input) => {
 	});
 });
 
+const shuffleSection = document.getElementById("shuffle");
+const shuffleResults = document.getElementById("shuffle-results");
 const resultDisplay = document.getElementById("results-display");
 const shuffleButton = document.getElementById("shuffle-button");
-shuffleButton.addEventListener("click", function shuffle() {
+const again = document.getElementById("again");
+
+
+shuffleButton.addEventListener("click", async function shuffle() {
+
+	const wait = (ms) => new Promise((resolve => setTimeout(resolve, ms)));
 	// limpa o campo de resultado ao iniciar a função
 	resultDisplay.replaceChildren();
 
@@ -46,6 +53,10 @@ shuffleButton.addEventListener("click", function shuffle() {
 	const amount = parseInt(document.getElementById("shuffle-size").value);
 	const min = parseInt(document.getElementById("shuffle-min").value);
 	const max = parseInt(document.getElementById("shuffle-max").value);
+
+	// torna a seção shuffle invisível durante o sorteio
+	shuffleSection.classList.remove("visible");
+	shuffleResults.classList.add("visible");
 
 	// validações de segurança
 
@@ -92,7 +103,9 @@ shuffleButton.addEventListener("click", function shuffle() {
 		number.classList.add("result");
 		number.innerText = randomNumber;
 		resultDisplay.appendChild(number);
+
+		await wait(4000);
 	}
 
-	// exibindo os resultados (de forma ordenada)
+	again.classList.add("visible");
 });
